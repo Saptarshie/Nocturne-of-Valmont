@@ -705,20 +705,20 @@ async fn generate_codex(
             let prompt = format!("{guide}{}", serde_json::to_string(&msgs_owned).unwrap_or_default());
             let (rc, _stdout, stderr) = run_codex_cmd(&cmd_owned, &dir_path, &args, Some(prompt.as_bytes()), 60).await?;
             if rc != 0 {
-                return Ok(Err(String::from_utf8_lossy(&stderr).to_string()));
+                return Ok::<Result<String, String>, &'static str>(Err(String::from_utf8_lossy(&stderr).to_string()));
             }
             let raw = std::fs::read_to_string(&reply_path).unwrap_or_default();
             let text = raw.trim_start_matches('\u{feff}').trim().to_string();
             if text.is_empty() || text.len() > 8192 {
-                return Ok(Err("empty".into()));
+                return Ok::<Result<String, String>, &'static str>(Err("empty".into()));
             }
             if let (Some(ref sc), false) = (&schema_owned, use_schema_flag) {
                 match extract_json_text(&text, sc) {
-                    Ok(valid) => Ok(Ok(valid)),
-                    Err(_) => Ok(Err("empty".into())),
+                    Ok(valid) => Ok::<Result<String, String>, &'static str>(Ok(valid)),
+                    Err(_) => Ok::<Result<String, String>, &'static str>(Err("empty".into())),
                 }
             } else {
-                Ok(Ok(text))
+                Ok::<Result<String, String>, &'static str>(Ok(text))
             }
         }
     };
