@@ -1,0 +1,14 @@
+{
+  "name": "nocturne-of-valmont-desktop",
+  "version": "1.12.0",
+  "private": true,
+  "description": "Nocturne of Valmont v112 standalone desktop build (Tauri v2 + native Rust FLAN-T5 ONNX)",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}
