@@ -152,7 +152,12 @@ impl LocalImpulse {
             choices.push((id as usize, (*label).to_string()));
         }
 
-        let encoder = Session::builder()
+        let env = ort::init()
+            .with_name("nocturne_of_valmont")
+            .build()
+            .map_err(|e| format!("ort env init failed: {e}"))?;
+
+        let encoder = Session::builder(&env)
             .map_err(|e| e.to_string())?
             .with_optimization_level(GraphOptimizationLevel::Level3)
             .map_err(|e| e.to_string())?
@@ -163,7 +168,7 @@ impl LocalImpulse {
             .commit_from_file(&enc_path)
             .map_err(|e| format!("encoder load failed: {e}"))?;
 
-        let decoder = Session::builder()
+        let decoder = Session::builder(&env)
             .map_err(|e| e.to_string())?
             .with_optimization_level(GraphOptimizationLevel::Level3)
             .map_err(|e| e.to_string())?
